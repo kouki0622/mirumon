@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-ivory);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif;
+}
+.hidden { display: none !important; }
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--sage); color: #fff; border-color: var(--sage); }
+.btn-secondary { background: #e8ede8; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e3ece6;
+  color: var(--sage-dark);
+}

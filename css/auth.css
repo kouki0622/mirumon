@@ -1,0 +1,27 @@
+.auth-view {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.brand-title { margin: 0 0 4px; color: var(--sage-dark); }
+.auth-subtitle { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+.auth-form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; font-size: 13px; }
+.field input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.checkbox-field { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.status-message { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--sage-dark); }
