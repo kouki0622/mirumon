@@ -1,0 +1,65 @@
+.main-view {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+.topbar-user { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.view-container { padding: 8px 16px 20px; }
+.home-view {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.mirumon-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.mirumon-name { font-weight: 700; }
+.mirumon-stage {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.mirumon-stage img {
+  max-width: 190px;
+  max-height: 190px;
+  object-fit: contain;
+}
+.mirumon-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.stat-item {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+.stat-item span { font-size: 12px; color: var(--muted); }
+.stat-item strong { font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
