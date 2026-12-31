@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/auth.css" />
   <link rel="stylesheet" href="./css/home.css" />
+  <link rel="stylesheet" href="./css/views.css" />
 </head>
 <body>
   <div id="app">
@@ -48,13 +49,25 @@
       </header>
 
       <main class="view-container">
+        <!-- ホーム画面 -->
         <section id="home-view" class="home-view">
           <div class="mirumon-status-bar">
             <div id="mirumon-name" class="mirumon-name">ミルン</div>
+            <div id="mirumon-state-text" class="mirumon-state-text">元気です</div>
           </div>
+
           <div class="mirumon-stage">
             <img id="mirumon-image" src="./assets/images/mirumon/mirumon001.png" alt="ミルン" />
+            <div id="stage-overlay-text" class="stage-overlay-text hidden"></div>
+            <div id="poop-area" class="poop-area" aria-label="うんこ"></div>
           </div>
+
+          <p id="home-message" class="status-message" role="status"></p>
+
+          <button id="restart-btn" type="button" class="btn btn-primary hidden">
+            ミルンから育て直す
+          </button>
+
           <section class="mirumon-stats" aria-label="ミルモンのステータス">
             <div class="stat-item"><span>物攻</span><strong id="stat-phys-atk">10</strong></div>
             <div class="stat-item"><span>物防</span><strong id="stat-phys-def">10</strong></div>
@@ -62,6 +75,17 @@
             <div class="stat-item"><span>特防</span><strong id="stat-spec-def">10</strong></div>
             <div class="stat-item"><span>素早さ</span><strong id="stat-spd">10</strong></div>
           </section>
+
+          <nav id="menu-bar" class="menu-bar" aria-label="ホームメニュー"></nav>
+        </section>
+
+        <!-- サブ画面 -->
+        <section id="sub-view" class="sub-view hidden">
+          <div class="sub-header">
+            <h2 id="sub-title" class="sub-title">---</h2>
+            <button id="back-home-btn" type="button" class="btn btn-secondary">ホームへ戻る</button>
+          </div>
+          <div id="sub-content" class="sub-content"></div>
         </section>
       </main>
     </section>
