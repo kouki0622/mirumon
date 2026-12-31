@@ -5,6 +5,7 @@ import {
   doc,
   getDoc,
   setDoc,
+  updateDoc,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 import { firebaseConfig } from "../config/firebase.js";
@@ -19,18 +20,40 @@ export async function ensureUserProfile(uid, username) {
   const snap = await getDoc(ref);
   if (!snap.exists()) {
     const now = Date.now();
+    const initialMirumon = createInitialMirumon(now);
     const initial = {
       username,
       createdAt: serverTimestamp(),
-      currentMirumon: createInitialMirumon(now),
+      currentMirumon: initialMirumon,
+      pokedex: [initialMirumon.dexNo],
+      ranch: [],
     };
     await setDoc(ref, initial);
     return initial;
   }
-  return snap.data();
+  const data = snap.data();
+  return {
+    pokedex: [],
+    ranch: [],
+    ...data,
+  };
 }
 
 export async function loadUserProfile(uid) {
   const snap = await getDoc(doc(db, "users", uid));
-  return snap.exists() ? snap.data() : null;
+  if (!snap.exists()) return null;
+  const data = snap.data();
+  return {
+    pokedex: [],
+    ranch: [],
+    ...data,
+  };
+}
+
+export async function saveUserGameState(uid, patch) {
+  const ref = doc(db, "users", uid);
+  await updateDoc(ref, {
+    ...patch,
+    updatedAt: serverTimestamp(),
+  });
 }
