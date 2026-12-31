@@ -88,6 +88,7 @@ export const SPECIES_DATA = {
     habitats: ["forest"],
     evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 7 },
     evolutionText: "",
+    evolutionStatGain: null,
   },
   7: {
     dexNo: 7,
@@ -99,6 +100,13 @@ export const SPECIES_DATA = {
     habitats: ["forest"],
     evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 42 },
     evolutionText: "ミルンから森×2で進化",
+    evolutionStatGain: {
+      physAtk: 15,
+      physDef: 15,
+      specAtk: 15,
+      specDef: 15,
+      spd: 15,
+    },
   },
   42: {
     dexNo: 42,
@@ -110,6 +118,13 @@ export const SPECIES_DATA = {
     habitats: ["forest"],
     evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 259 },
     evolutionText: "ボクリから森×2で進化",
+    evolutionStatGain: {
+      physAtk: 15,
+      physDef: 15,
+      specAtk: 15,
+      specDef: 15,
+      spd: 15,
+    },
   },
   259: {
     dexNo: 259,
@@ -121,6 +136,13 @@ export const SPECIES_DATA = {
     habitats: ["forest"],
     evolveRequirement: null,
     evolutionText: "エベレストから森×2で進化",
+    evolutionStatGain: {
+      physAtk: 15,
+      physDef: 15,
+      specAtk: 15,
+      specDef: 15,
+      spd: 15,
+    },
   },
 };
 

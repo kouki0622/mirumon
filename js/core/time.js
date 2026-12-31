@@ -1,6 +1,5 @@
 import {
   DAY_MS,
-  HOUR_MS,
   JST_OFFSET_MS,
   FOOD_PREF_TABLE,
   POOP_PENALTY_THRESHOLD,
@@ -52,6 +51,16 @@ export function applyRandomStatDelta(stats, delta) {
   const key = STAT_KEYS[Math.floor(Math.random() * STAT_KEYS.length)];
   stats[key] = Math.max(0, (stats[key] ?? 10) + delta);
   return key;
+}
+
+/** 進化先ごとの固有ステータス上昇幅を適用する */
+export function applyEvolutionStats(stats, nextDexNo) {
+  const gains = SPECIES_DATA[nextDexNo]?.evolutionStatGain || {};
+  const nextStats = { ...stats };
+  for (const key of STAT_KEYS) {
+    nextStats[key] = Math.max(0, (nextStats[key] ?? 10) + (gains[key] ?? 0));
+  }
+  return nextStats;
 }
 
 /** 2つの区間 [aStart, aEnd] と [bStart, bEnd] が重なっているか */
@@ -119,7 +128,6 @@ export function syncMirumonState(rawMirumon, nowMs = Date.now()) {
   // 4. 強制睡眠のチェック（24:00 JSTを過ぎた時点で未就寝なら予約→食事・冒険完了後に発動）
   const jst = getJstParts(nowMs);
   if (!m.sleepState && !isInSleepWindow(m, nowMs) && m.lastForcedSleepDateKey !== jst.dateKey) {
-    // デフォルト(22-24)の場合、0時〜6時台など未就寝のまま日付を跨いだケースを強制睡眠扱い
     const prevHour = jst.hour;
     if (prevHour >= 0 && prevHour < 6) {
       m.pendingForcedSleep = true;
@@ -183,6 +191,7 @@ export function syncMirumonState(rawMirumon, nowMs = Date.now()) {
         const matched = (m.cycleAdventureLog || []).filter((a) => a === req.adventure).length;
         if (matched >= req.count && SPECIES_DATA[req.nextDexNo]) {
           const next = SPECIES_DATA[req.nextDexNo];
+          m.stats = applyEvolutionStats(m.stats, next.dexNo);
           m.dexNo = next.dexNo;
           m.speciesId = next.id;
           m.name = next.name;
