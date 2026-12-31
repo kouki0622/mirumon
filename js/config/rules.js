@@ -43,9 +43,9 @@ export const ADVENTURE_MAX_PER_CYCLE = 2; // 24時間サイクルごとに2回�
 export const RANCH_MOVE_AGE_MS = 72 * HOUR_MS; // 72時間経過で牧場送り
 
 export const ADVENTURES = {
-  forest: { id: "forest", name: "森" },
-  sea: { id: "sea", name: "海" },
-  volcano: { id: "volcano", name: "火山" },
+  forest: { id: "forest", name: "森", enabled: true },
+  sea: { id: "sea", name: "海", enabled: false },
+  volcano: { id: "volcano", name: "火山", enabled: false },
 };
 
 export const RANCHES = {

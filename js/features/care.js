@@ -3,6 +3,7 @@ import {
   FEED_COOLDOWN_MS,
   FEED_MAX_PER_24H,
   FOOD_PREF_TABLE,
+  ADVENTURES,
   ADVENTURE_DURATION_MS,
   ADVENTURE_MAX_PER_CYCLE,
   SPECIES_DATA,
@@ -145,6 +146,10 @@ export function startSleeping(mirumon, nowMs = Date.now()) {
 /** 冒険に出発させる */
 export function startAdventure(mirumon, area = "forest", nowMs = Date.now()) {
   const m = structuredClone(mirumon);
+  const areaConfig = ADVENTURES[area];
+  if (!areaConfig || areaConfig.enabled === false) {
+    throw new Error("このエリアにはまだ冒険に行けません。");
+  }
   const status = getAdventureStatus(m);
   if (!status.canAdventure) {
     throw new Error(status.reason || "今は冒険に出発できません。");

@@ -238,21 +238,27 @@ async function handleMenuSelect(menu) {
     if (menu.id === "adventure") {
       router.showSubView("adventure", "冒険先を選ぶ", (el) => {
         Object.values(ADVENTURES).forEach((area) => {
+          const enabled = area.enabled !== false;
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "btn btn-primary";
-          btn.textContent = `${area.name}へ冒険（2時間）`;
-          btn.addEventListener("click", async () => {
-            try {
-              const updated = startAdventure(currentProfile.currentMirumon, area.id, Date.now());
-              currentProfile.currentMirumon = updated;
-              await saveUserGameState(currentUid, { currentMirumon: updated });
-              setHomeMessage(`${area.name}へ出発しました！`);
-              router.showHome();
-            } catch (err) {
-              setHomeMessage(err.message);
-            }
-          });
+          btn.className = enabled ? "btn btn-primary" : "btn btn-secondary";
+          btn.disabled = !enabled;
+          btn.textContent = enabled
+            ? `${area.name}へ冒険（2時間）`
+            : `${area.name}（準備中）`;
+          if (enabled) {
+            btn.addEventListener("click", async () => {
+              try {
+                const updated = startAdventure(currentProfile.currentMirumon, area.id, Date.now());
+                currentProfile.currentMirumon = updated;
+                await saveUserGameState(currentUid, { currentMirumon: updated });
+                setHomeMessage(`${area.name}へ出発しました！`);
+                router.showHome();
+              } catch (err) {
+                setHomeMessage(err.message);
+              }
+            });
+          }
           el.appendChild(btn);
         });
       });
