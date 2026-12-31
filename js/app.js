@@ -63,6 +63,15 @@ function setHomeMessage(text) {
   if (homeMessageEl) homeMessageEl.textContent = text || "";
 }
 
+/** 発見済み図鑑番号のSetを返す（数値に統一） */
+function getDiscoveredDexSet(profile) {
+  const set = new Set((profile?.pokedex || []).map((n) => Number(n)));
+  if (profile?.currentMirumon?.dexNo != null) {
+    set.add(Number(profile.currentMirumon.dexNo));
+  }
+  return set;
+}
+
 async function applySyncAndPersist() {
   if (!currentProfile?.currentMirumon || !currentUid) return;
   const now = Date.now();
@@ -75,10 +84,16 @@ async function applySyncAndPersist() {
   const patch = {};
   if (changed) patch.currentMirumon = mirumon;
 
-  if (evolvedToDexNo) {
-    const pokedex = new Set(currentProfile.pokedex || []);
-    pokedex.add(evolvedToDexNo);
-    currentProfile.pokedex = [...pokedex];
+  // 図鑑の自動補完（既存アカウント対策 + 進化時登録）
+  const existingDex = (currentProfile.pokedex || []).map((n) => Number(n));
+  const pokedexSet = new Set(existingDex);
+  const currentDexNo = Number(mirumon.dexNo);
+  const beforeSize = pokedexSet.size;
+  if (!Number.isNaN(currentDexNo)) pokedexSet.add(currentDexNo);
+  if (evolvedToDexNo != null) pokedexSet.add(Number(evolvedToDexNo));
+
+  if (pokedexSet.size !== beforeSize || !Array.isArray(currentProfile.pokedex)) {
+    currentProfile.pokedex = [...pokedexSet];
     patch.pokedex = currentProfile.pokedex;
   }
 
@@ -265,16 +280,33 @@ async function handleMenuSelect(menu) {
       return;
     }
     if (menu.id === "pokedex") {
-      const owned = new Set(currentProfile.pokedex || []);
+      const owned = getDiscoveredDexSet(currentProfile);
       router.showSubView("pokedex", "ミルモン図鑑", (el) => {
         Object.values(SPECIES_DATA).forEach((sp) => {
+          const discovered = owned.has(Number(sp.dexNo));
           const card = document.createElement("div");
-          card.className = "ranch-card";
-          const discovered = owned.has(sp.dexNo);
-          card.innerHTML = `
-            <strong>No.${sp.dexNo} ${discovered ? sp.name : "???"}</strong>
-            <div style="font-size:13px;color:var(--muted);margin-top:4px;">${sp.evolutionText}</div>
-          `;
+          card.className = "pokedex-card";
+
+          const img = document.createElement("img");
+          img.className = "pokedex-thumb";
+          img.src = discovered ? sp.image : UI_IMAGES.silhouette;
+          img.alt = discovered ? sp.name : "未発見のミルモン";
+
+          const info = document.createElement("div");
+          info.className = "pokedex-info";
+          const title = document.createElement("strong");
+          title.textContent = `No.${sp.dexNo} ${discovered ? sp.name : "???"}`;
+          info.appendChild(title);
+
+          if (sp.evolutionText) {
+            const meta = document.createElement("div");
+            meta.className = "pokedex-meta";
+            meta.textContent = sp.evolutionText;
+            info.appendChild(meta);
+          }
+
+          card.appendChild(img);
+          card.appendChild(info);
           el.appendChild(card);
         });
       });
