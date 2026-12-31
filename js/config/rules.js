@@ -77,6 +77,11 @@ export const UI_IMAGES = {
 };
 
 // ===== 図鑑・進化データ（テスト対象: 1 -> 7 -> 42 -> 259） =====
+// 分岐進化・複合条件対応:
+// evolveRequirements: [
+//   { adventures: { forest: 2 }, nextDexNo: 7 },
+//   { adventures: { forest: 1, sea: 1 }, nextDexNo: 10 }, // 将来の追加例
+// ]
 export const SPECIES_DATA = {
   1: {
     dexNo: 1,
@@ -86,7 +91,12 @@ export const SPECIES_DATA = {
     nestImage: "./assets/images/nests/nest001.png",
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
-    evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 7 },
+    evolveRequirements: [
+      { adventures: { forest: 2 }, nextDexNo: 7 },
+      // 分岐・複合条件の例（種族を追加したらコメントアウトを外す／書き換える）
+      // { adventures: { forest: 1, sea: 1 }, nextDexNo: 10 },
+      // { adventures: { sea: 2 }, nextDexNo: 8 },
+    ],
     evolutionText: "",
     evolutionStatGain: null,
   },
@@ -98,7 +108,9 @@ export const SPECIES_DATA = {
     nestImage: "./assets/images/nests/nest001.png",
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
-    evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 42 },
+    evolveRequirements: [
+      { adventures: { forest: 2 }, nextDexNo: 42 },
+    ],
     evolutionText: "ミルンから森×2で進化",
     evolutionStatGain: {
       physAtk: 15,
@@ -116,7 +128,9 @@ export const SPECIES_DATA = {
     nestImage: "./assets/images/nests/nest001.png",
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
-    evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 259 },
+    evolveRequirements: [
+      { adventures: { forest: 2 }, nextDexNo: 259 },
+    ],
     evolutionText: "ボクリから森×2で進化",
     evolutionStatGain: {
       physAtk: 15,
@@ -134,7 +148,7 @@ export const SPECIES_DATA = {
     nestImage: "./assets/images/nests/nest001.png",
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
-    evolveRequirement: null,
+    evolveRequirements: [],
     evolutionText: "エベレストから森×2で進化",
     evolutionStatGain: {
       physAtk: 15,
@@ -191,7 +205,7 @@ export function createInitialMirumon(nowMs = Date.now()) {
     // 冒険・サイクル管理
     activeAdventure: null, // { area, startedAtMs, endsAtMs }
     cycleIndex: 0, // 0: 0~24h, 1: 24~48h, 2: 48~72h
-    cycleAdventureLog: [], // 現在サイクルの冒険先履歴 例: ["forest", "forest"]
+    cycleAdventureLog: [], // 現在サイクルの冒険先履歴 例: ["forest", "sea"]
     // 状態フラグ
     isDead: false,
     deathReason: null, // "starve" | "poop"
