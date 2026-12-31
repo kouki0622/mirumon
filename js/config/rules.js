@@ -87,7 +87,7 @@ export const SPECIES_DATA = {
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
     evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 7 },
-    evolutionText: "森の冒険×2 でボクリへ進化",
+    evolutionText: "",
   },
   7: {
     dexNo: 7,
@@ -98,7 +98,7 @@ export const SPECIES_DATA = {
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
     evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 42 },
-    evolutionText: "森の冒険×2 でエベレストへ進化",
+    evolutionText: "ミルンから森×2で進化",
   },
   42: {
     dexNo: 42,
@@ -109,7 +109,7 @@ export const SPECIES_DATA = {
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
     evolveRequirement: { adventure: "forest", count: 2, nextDexNo: 259 },
-    evolutionText: "森の冒険×2 でフォーティーナイナーへ進化",
+    evolutionText: "ボクリから森×2で進化",
   },
   259: {
     dexNo: 259,
@@ -120,7 +120,7 @@ export const SPECIES_DATA = {
     sleepWindow: { ...DEFAULT_SLEEP_WINDOW },
     habitats: ["forest"],
     evolveRequirement: null,
-    evolutionText: "最終進化",
+    evolutionText: "エベレストから森×2で進化",
   },
 };
 
