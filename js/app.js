@@ -124,6 +124,7 @@ async function applySyncAndPersist() {
 
 function renderMirumonStage(mirumon, nowMs) {
   const imgEl = document.getElementById("mirumon-image");
+  const foodImgEl = document.getElementById("food-image");
   const overlayEl = document.getElementById("stage-overlay-text");
   const stateEl = document.getElementById("mirumon-state-text");
   const poopAreaEl = document.getElementById("poop-area");
@@ -131,6 +132,13 @@ function renderMirumonStage(mirumon, nowMs) {
   imgEl.classList.remove("hidden");
   overlayEl.classList.add("hidden");
   overlayEl.textContent = "";
+
+  // 食事画像はデフォルト非表示
+  if (foodImgEl) {
+    foodImgEl.classList.add("hidden");
+    foodImgEl.removeAttribute("src");
+    foodImgEl.alt = "";
+  }
 
   if (mirumon.isDead) {
     imgEl.src = UI_IMAGES.tombstone;
@@ -161,9 +169,15 @@ function renderMirumonStage(mirumon, nowMs) {
   } else if (mirumon.activeMeal) {
     imgEl.src = mirumon.image || "./assets/images/mirumon/mirumon001.png";
     imgEl.alt = mirumon.name;
-    const foodName = FOODS[mirumon.activeMeal.foodId]?.name || "エサ";
-    const remain = formatRemaining(mirumon.activeMeal.endsAtMs - nowMs);
-    stateEl.textContent = `${foodName}を食べています（残り ${remain}）`;
+    const food = FOODS[mirumon.activeMeal.foodId];
+    const foodName = food?.name || "エサ";
+    // 残り時間は出さず、リンゴがいつ消えるかで判断
+    stateEl.textContent = `${foodName}を食べています`;
+    if (foodImgEl && food?.image) {
+      foodImgEl.src = food.image;
+      foodImgEl.alt = foodName;
+      foodImgEl.classList.remove("hidden");
+    }
     restartBtnEl.classList.add("hidden");
   } else {
     imgEl.src = mirumon.image || "./assets/images/mirumon/mirumon001.png";

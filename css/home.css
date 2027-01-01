@@ -35,13 +35,19 @@
   position: relative;
   min-height: 260px;
   display: grid;
-  place-items: center;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  gap: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 20px 12px;
 }
-.mirumon-stage img {
+.mirumon-center {
+  display: grid;
+  place-items: center;
+}
+.mirumon-center img {
   max-width: 190px;
   max-height: 190px;
   object-fit: contain;
@@ -52,15 +58,23 @@
   color: var(--muted);
   text-align: center;
 }
+.food-area {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+}
+.food-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
 .poop-area {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   justify-content: center;
+  align-content: center;
+  min-height: 64px;
   pointer-events: none;
 }
 .poop-icon {
