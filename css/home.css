@@ -159,10 +159,13 @@
 }
 
 /* 睡眠時：食事エリアを畳んで巣の画像を大きく表示 */
+.mirumon-stage.is-sleeping {
+  min-height: 320px;
+}
 .mirumon-stage.is-sleeping .food-area {
   display: none;
 }
 .mirumon-stage.is-sleeping .mirumon-center img {
-  max-width: 250px;
-  max-height: 250px;
+  max-width: 300px;
+  max-height: 300px;
 }
