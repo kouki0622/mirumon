@@ -171,7 +171,7 @@ function renderMirumonStage(mirumon, nowMs) {
     imgEl.alt = mirumon.name;
     const food = FOODS[mirumon.activeMeal.foodId];
     const foodName = food?.name || "エサ";
-    // 残り時間は出さず、リンゴがいつ消えるかで判断
+    // 残り時間は出さず、見た目の画像が消えるかで判断
     stateEl.textContent = `${foodName}を食べています`;
     if (foodImgEl && food?.image) {
       foodImgEl.src = food.image;
@@ -187,7 +187,7 @@ function renderMirumonStage(mirumon, nowMs) {
     restartBtnEl.classList.add("hidden");
   }
 
-  // うんこアイコン表示
+  // うんこアイコン表示（ミルモンの右側）
   poopAreaEl.innerHTML = "";
   const count = mirumon.poopCount || 0;
   for (let i = 0; i < count; i++) {
@@ -241,11 +241,30 @@ async function handleMenuSelect(menu) {
   const now = Date.now();
   try {
     if (menu.id === "feed") {
-      const updated = startFeeding(currentProfile.currentMirumon, "apple", now);
-      currentProfile.currentMirumon = updated;
-      await saveUserGameState(currentUid, { currentMirumon: updated });
-      setHomeMessage("リンゴをあげました。食べ終わるまで待ちましょう。");
-      renderAll();
+      router.showSubView("feed", "食べさせるものを選ぶ", (el) => {
+        Object.values(FOODS).forEach((food) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-primary";
+          btn.textContent = food.name;
+          btn.addEventListener("click", async () => {
+            try {
+              const updated = startFeeding(
+                currentProfile.currentMirumon,
+                food.id,
+                Date.now()
+              );
+              currentProfile.currentMirumon = updated;
+              await saveUserGameState(currentUid, { currentMirumon: updated });
+              setHomeMessage(`${food.name}をあげました。食べ終わるまで待ちましょう。`);
+              router.showHome();
+            } catch (err) {
+              setHomeMessage(err.message);
+            }
+          });
+          el.appendChild(btn);
+        });
+      });
       return;
     }
     if (menu.id === "clean") {
@@ -273,7 +292,7 @@ async function handleMenuSelect(menu) {
           btn.className = enabled ? "btn btn-primary" : "btn btn-secondary";
           btn.disabled = !enabled;
           btn.textContent = enabled
-            ? `${area.name}へ冒険（2時間）`
+            ? `${area.name}へ冒険（1時間）`
             : `${area.name}（準備中）`;
           if (enabled) {
             btn.addEventListener("click", async () => {

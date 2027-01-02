@@ -9,9 +9,9 @@ export const FEED_MAX_PER_24H = 3; // 直近24時間で最大3回
 export const STARVE_DEATH_MS = 24 * HOUR_MS; // 最終食事(未食なら誕生)から24時間で死亡
 
 export const FOOD_PREF_TABLE = {
-  like: { label: "好物", durationMs: 15 * MIN_MS, statGain: 5 },
-  normal: { label: "普通", durationMs: 30 * MIN_MS, statGain: 3 },
-  dislike: { label: "苦手", durationMs: 60 * MIN_MS, statGain: 1 },
+  like: { label: "好物", durationMs: 1 * MIN_MS, statGain: 5 },
+  normal: { label: "普通", durationMs: 2 * MIN_MS, statGain: 3 },
+  dislike: { label: "嫌い", durationMs: 3 * MIN_MS, statGain: 1 },
 };
 
 export const FOODS = {
@@ -19,6 +19,21 @@ export const FOODS = {
     id: "apple",
     name: "リンゴ",
     image: "./assets/images/foods/apple.png",
+  },
+  meat: {
+    id: "meat",
+    name: "肉",
+    image: "./assets/images/foods/meat.png",
+  },
+  cake: {
+    id: "cake",
+    name: "ケーキ",
+    image: "./assets/images/foods/cake.png",
+  },
+  beer: {
+    id: "beer",
+    name: "ビール",
+    image: "./assets/images/foods/beer.png",
   },
 };
 
@@ -38,7 +53,7 @@ export const DEFAULT_SLEEP_WINDOW = {
 };
 
 // ===== 冒険・進化・牧場ルール =====
-export const ADVENTURE_DURATION_MS = 2 * HOUR_MS;
+export const ADVENTURE_DURATION_MS = 1 * HOUR_MS; // テスト用に1時間へ変更
 export const ADVENTURE_MAX_PER_CYCLE = 2; // 24時間サイクルごとに2回まで
 export const RANCH_MOVE_AGE_MS = 72 * HOUR_MS; // 72時間経過で牧場送り
 
@@ -77,11 +92,6 @@ export const UI_IMAGES = {
 };
 
 // ===== 図鑑・進化データ（テスト対象: 1 -> 7 -> 42 -> 259） =====
-// 分岐進化・複合条件対応:
-// evolveRequirements: [
-//   { adventures: { forest: 2 }, nextDexNo: 7 },
-//   { adventures: { forest: 1, sea: 1 }, nextDexNo: 10 }, // 将来の追加例
-// ]
 export const SPECIES_DATA = {
   1: {
     dexNo: 1,
@@ -93,9 +103,6 @@ export const SPECIES_DATA = {
     habitats: ["forest"],
     evolveRequirements: [
       { adventures: { forest: 2 }, nextDexNo: 7 },
-      // 分岐・複合条件の例（種族を追加したらコメントアウトを外す／書き換える）
-      // { adventures: { forest: 1, sea: 1 }, nextDexNo: 10 },
-      // { adventures: { sea: 2 }, nextDexNo: 8 },
     ],
     evolutionText: "",
     evolutionStatGain: null,
@@ -160,6 +167,34 @@ export const SPECIES_DATA = {
   },
 };
 
+function shuffleArray(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/** 全食べ物から好物1・嫌い1・残り普通をランダム割り当て */
+export function rollFoodPreferences() {
+  const keys = Object.keys(FOODS);
+  const shuffled = shuffleArray(keys);
+  const prefs = {};
+
+  shuffled.forEach((foodId, idx) => {
+    if (idx === 0) {
+      prefs[foodId] = "like";
+    } else if (idx === 1) {
+      prefs[foodId] = "dislike";
+    } else {
+      prefs[foodId] = "normal";
+    }
+  });
+
+  return prefs;
+}
+
 export function rollFoodPreference() {
   const keys = Object.keys(FOOD_PREF_TABLE);
   return keys[Math.floor(Math.random() * keys.length)];
@@ -188,10 +223,8 @@ export function createInitialMirumon(nowMs = Date.now()) {
       specDef: 10,
       spd: 10,
     },
-    // 食事管理
-    foodPreferences: {
-      apple: rollFoodPreference(), // ゲーム内では非表示
-    },
+    // 食事管理（誕生時に好物1・嫌い1・残り普通を確定）
+    foodPreferences: rollFoodPreferences(),
     activeMeal: null, // { foodId, preference, startedAtMs, endsAtMs }
     feedHistoryMs: [], // 完食時刻の配列
     lastFedAtMs: null,
@@ -205,7 +238,7 @@ export function createInitialMirumon(nowMs = Date.now()) {
     // 冒険・サイクル管理
     activeAdventure: null, // { area, startedAtMs, endsAtMs }
     cycleIndex: 0, // 0: 0~24h, 1: 24~48h, 2: 48~72h
-    cycleAdventureLog: [], // 現在サイクルの冒険先履歴 例: ["forest", "sea"]
+    cycleAdventureLog: [], // 現在サイクルの冒険先履歴 例: ["forest", "forest"]
     // 状態フラグ
     isDead: false,
     deathReason: null, // "starve" | "poop"
