@@ -52,19 +52,24 @@
 .mirumon-stage {
   position: relative;
   min-height: 260px;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   align-items: center;
-  gap: 8px;
+  column-gap: 8px;
+  row-gap: 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 12px;
 }
 .mirumon-center {
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
+  justify-self: center;
+  min-width: 0;
 }
 .mirumon-center img {
   max-width: 190px;
@@ -78,12 +83,14 @@
   text-align: center;
 }
 .food-area {
+  grid-column: 1;
+  grid-row: 1;
   width: 60px;
   min-height: 64px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  flex-shrink: 0;
+  justify-self: end;
 }
 .food-icon {
   width: 56px;
@@ -91,19 +98,27 @@
   object-fit: contain;
 }
 .poop-area {
-  width: 84px;
-  min-height: 64px;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  min-height: 28px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: row;
+  flex-wrap: nowrap;
   gap: 4px;
   justify-content: flex-start;
-  align-content: center;
-  flex-shrink: 0;
+  align-items: center;
+  justify-self: start;
+  overflow-x: auto;
   pointer-events: none;
+}
+.poop-area:empty {
+  display: none;
 }
 .poop-icon {
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
   object-fit: contain;
 }
 .home-message {
@@ -158,29 +173,28 @@
   font-size: 18px;
 }
 
-/* 睡眠時：食事エリアを畳み、うんこ枠(84px)を固定して巣を最大化 */
+/* 就寝時：食事エリアを畳み、巣を左右いっぱいに広げて下段にうんこを配置 */
 .mirumon-stage.is-sleeping {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px;
-  align-items: center;
-  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   min-height: 340px;
 }
 .mirumon-stage.is-sleeping .food-area {
   display: none;
 }
 .mirumon-stage.is-sleeping .mirumon-center {
+  grid-column: 1 / -1;
+  grid-row: 1;
   width: 100%;
-  min-width: 0;
-  flex-shrink: 1;
+  justify-self: stretch;
 }
 .mirumon-stage.is-sleeping .mirumon-center img {
   width: 100%;
-  max-width: 420px;
+  max-width: 100%;
   max-height: 360px;
   height: auto;
 }
 .mirumon-stage.is-sleeping .poop-area {
-  width: 84px;
-  justify-self: end;
+  grid-column: 1 / -1;
+  grid-row: 2;
 }
