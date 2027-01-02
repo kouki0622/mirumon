@@ -34,8 +34,8 @@
 .mirumon-stage {
   position: relative;
   min-height: 260px;
-  display: grid;
-  grid-template-columns: 72px 1fr 72px;
+  display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
   background: var(--surface);
@@ -46,6 +46,7 @@
 .mirumon-center {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 .mirumon-center img {
   max-width: 190px;
@@ -59,9 +60,12 @@
   text-align: center;
 }
 .food-area {
-  display: grid;
-  place-items: center;
+  width: 60px;
   min-height: 64px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
 }
 .food-icon {
   width: 56px;
@@ -69,12 +73,14 @@
   object-fit: contain;
 }
 .poop-area {
+  width: 84px;
+  min-height: 64px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  justify-content: center;
+  justify-content: flex-start;
   align-content: center;
-  min-height: 64px;
+  flex-shrink: 0;
   pointer-events: none;
 }
 .poop-icon {
