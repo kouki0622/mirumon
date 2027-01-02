@@ -145,13 +145,11 @@ function renderMirumonStage(mirumon, nowMs) {
     imgEl.alt = "死亡";
     stateEl.textContent =
       mirumon.deathReason === "poop" ? "うんこ10個で死亡" : "24時間食事なしで死亡";
-    restartBtnEl.classList.remove("hidden");
   } else if (mirumon.movedToRanch) {
     imgEl.classList.add("hidden");
     overlayEl.classList.remove("hidden");
     overlayEl.textContent = "72時間が経過し、牧場へ旅立ちました";
     stateEl.textContent = "牧場送り完了";
-    restartBtnEl.classList.remove("hidden");
   } else if (mirumon.activeAdventure) {
     imgEl.classList.add("hidden");
     overlayEl.classList.remove("hidden");
@@ -159,13 +157,11 @@ function renderMirumonStage(mirumon, nowMs) {
     const remain = formatRemaining(mirumon.activeAdventure.endsAtMs - nowMs);
     overlayEl.textContent = `${areaName}へ冒険中（帰還まで ${remain}）`;
     stateEl.textContent = "冒険中（掃除のみ可能）";
-    restartBtnEl.classList.add("hidden");
   } else if (mirumon.sleepState) {
     imgEl.src = mirumon.nestImage || UI_IMAGES.defaultNest;
     imgEl.alt = "巣で睡眠中";
     const remain = formatRemaining(mirumon.sleepState.wakeAtMs - nowMs);
     stateEl.textContent = `睡眠中（起床まで ${remain}）`;
-    restartBtnEl.classList.add("hidden");
   } else if (mirumon.activeMeal) {
     imgEl.src = mirumon.image || "./assets/images/mirumon/mirumon001.png";
     imgEl.alt = mirumon.name;
@@ -178,13 +174,19 @@ function renderMirumonStage(mirumon, nowMs) {
       foodImgEl.alt = foodName;
       foodImgEl.classList.remove("hidden");
     }
-    restartBtnEl.classList.add("hidden");
   } else {
     imgEl.src = mirumon.image || "./assets/images/mirumon/mirumon001.png";
     imgEl.alt = mirumon.name;
     const advCount = (mirumon.cycleAdventureLog || []).length;
     stateEl.textContent = `元気です（冒険 ${advCount}/2）`;
-    restartBtnEl.classList.add("hidden");
+  }
+
+  // 「育て直す」ボタンの表示制御（常に表示し、生存中は誤操作防止で文言を変える）
+  restartBtnEl.classList.remove("hidden");
+  if (mirumon.isDead || mirumon.movedToRanch) {
+    restartBtnEl.textContent = "新しいミルンから育て直す";
+  } else {
+    restartBtnEl.textContent = "今のミルモンを逃して育て直す";
   }
 
   // うんこアイコン表示（ミルモンの右側）
@@ -390,7 +392,16 @@ async function handleMenuSelect(menu) {
 }
 
 restartBtnEl.addEventListener("click", async () => {
-  if (!currentUid) return;
+  if (!currentUid || !currentProfile?.currentMirumon) return;
+  const current = currentProfile.currentMirumon;
+
+  if (!current.isDead && !current.movedToRanch) {
+    const ok = confirm(
+      `現在育てている${current.name}を逃して、新しいミルンから育て直しますか？\n（この操作は取り消せません）`
+    );
+    if (!ok) return;
+  }
+
   const fresh = restartWithMirun(Date.now());
   currentProfile.currentMirumon = fresh;
   await saveUserGameState(currentUid, { currentMirumon: fresh });
