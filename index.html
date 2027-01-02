@@ -3,101 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mirumon - ホーム</title>
-  <link rel="stylesheet" href="./css/tokens.css" />
+  <title>ミルモン育成ゲーム</title>
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/auth.css" />
   <link rel="stylesheet" href="./css/home.css" />
-  <link rel="stylesheet" href="./css/views.css" />
+  <link rel="stylesheet" href="./css/subview.css" />
 </head>
 <body>
-  <div id="app">
-    <section id="auth-view" class="auth-view">
-      <div class="auth-card">
-        <h1 class="brand-title">mirumon</h1>
-        <p class="auth-subtitle">ユーザー名とパスワードでログイン・新規登録</p>
+  <!-- ログイン / 新規登録画面 -->
+  <main id="auth-view" class="auth-view">
+    <section class="auth-card">
+      <h1>ミルモン</h1>
+      <p class="auth-subtitle">ログインまたは新規登録して育成を始めましょう</p>
 
-        <form id="auth-form" class="auth-form">
-          <label class="field">
-            <span>ユーザー名（半角英数字・_- 3〜20文字）</span>
-            <input id="auth-username" type="text" autocomplete="username" required />
-          </label>
-          <label class="field">
-            <span>パスワード（6文字以上推奨）</span>
-            <input id="auth-password" type="password" autocomplete="current-password" required />
-          </label>
-          <label class="checkbox-field">
-            <input id="save-username-checkbox" type="checkbox" checked />
-            <span>ユーザー名をこの端末に保存する</span>
-          </label>
-          <div class="auth-actions">
-            <button id="login-btn" type="submit" class="btn btn-primary">ログイン</button>
-            <button id="signup-btn" type="button" class="btn btn-secondary">新規登録</button>
-          </div>
-        </form>
-        <p id="auth-message" class="status-message" role="status"></p>
-      </div>
-    </section>
-
-    <section id="main-view" class="main-view hidden">
-      <header class="topbar">
-        <div class="topbar-user">
-          <span id="user-badge">---</span>
-          <span id="growth-badge" class="badge">段階 0</span>
+      <form id="auth-form" class="auth-form">
+        <label class="field">
+          <span>ユーザー名</span>
+          <input id="auth-username" type="text" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>パスワード</span>
+          <input id="auth-password" type="password" autocomplete="current-password" required />
+        </label>
+        <label class="checkbox-row">
+          <input id="save-username-checkbox" type="checkbox" checked />
+          <span>ユーザー名を保存する</span>
+        </label>
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary">ログイン</button>
+          <button id="signup-btn" type="button" class="btn btn-secondary">新規登録</button>
         </div>
-        <button id="logout-btn" type="button" class="btn btn-ghost">ログアウト</button>
-      </header>
+      </form>
 
-      <main class="view-container">
-        <!-- ホーム画面 -->
-        <section id="home-view" class="home-view">
-          <div class="mirumon-status-bar">
-            <div id="mirumon-name" class="mirumon-name">ミルン</div>
-            <div id="mirumon-state-text" class="mirumon-state-text">元気です</div>
-          </div>
-
-          <div class="mirumon-stage">
-            <div id="food-area" class="food-area" aria-label="食事">
-              <img id="food-image" class="food-icon hidden" src="" alt="" />
-            </div>
-
-            <div class="mirumon-center">
-              <img id="mirumon-image" src="./assets/images/mirumon/mirumon001.png" alt="ミルン" />
-              <div id="stage-overlay-text" class="stage-overlay-text hidden"></div>
-            </div>
-
-            <div id="poop-area" class="poop-area" aria-label="うんこ"></div>
-          </div>
-
-
-          <p id="home-message" class="status-message" role="status"></p>
-
-          <button id="restart-btn" type="button" class="btn btn-primary hidden">
-            ミルンから育て直す
-          </button>
-
-          <section class="mirumon-stats" aria-label="ミルモンのステータス">
-            <div class="stat-item"><span>物攻</span><strong id="stat-phys-atk">10</strong></div>
-            <div class="stat-item"><span>物防</span><strong id="stat-phys-def">10</strong></div>
-            <div class="stat-item"><span>特攻</span><strong id="stat-spec-atk">10</strong></div>
-            <div class="stat-item"><span>特防</span><strong id="stat-spec-def">10</strong></div>
-            <div class="stat-item"><span>素早さ</span><strong id="stat-spd">10</strong></div>
-          </section>
-
-          <nav id="menu-bar" class="menu-bar" aria-label="ホームメニュー"></nav>
-        </section>
-
-        <!-- サブ画面 -->
-        <section id="sub-view" class="sub-view hidden">
-          <div class="sub-header">
-            <h2 id="sub-title" class="sub-title">---</h2>
-            <button id="back-home-btn" type="button" class="btn btn-secondary">ホームへ戻る</button>
-          </div>
-          <div id="sub-content" class="sub-content"></div>
-        </section>
-      </main>
+      <p id="auth-message" class="auth-message" role="status"></p>
     </section>
-  </div>
+  </main>
+
+  <!-- メイン画面 -->
+  <main id="main-view" class="main-view hidden">
+    <header class="topbar">
+      <div class="topbar-user">
+        <span id="user-badge" class="badge">user</span>
+      </div>
+      <button id="logout-btn" type="button" class="btn btn-secondary">ログアウト</button>
+    </header>
+
+    <div class="view-container">
+      <!-- ホーム画面 -->
+      <section id="home-view" class="home-view">
+        <div class="mirumon-status-bar">
+          <div class="mirumon-status-left">
+            <span id="mirumon-name" class="mirumon-name">ミルン</span>
+            <span id="growth-badge" class="badge">段階 0</span>
+            <span id="age-badge" class="badge">経過 0分</span>
+          </div>
+          <div id="mirumon-state-text" class="mirumon-state-text"></div>
+        </div>
+
+        <div class="mirumon-stage">
+          <div id="food-area" class="food-area" aria-label="食事">
+            <img id="food-image" class="food-icon hidden" src="" alt="" />
+          </div>
+
+          <div class="mirumon-center">
+            <img id="mirumon-image" src="./assets/images/mirumon/mirumon001.png" alt="ミルン" />
+            <div id="stage-overlay-text" class="stage-overlay-text hidden"></div>
+          </div>
+
+          <div id="poop-area" class="poop-area" aria-label="うんこ"></div>
+        </div>
+
+        <p id="home-message" class="home-message" role="status"></p>
+
+        <div class="mirumon-stats" aria-label="ステータス">
+          <div class="stat-item">
+            <span>物攻</span>
+            <strong id="stat-phys-atk">10</strong>
+          </div>
+          <div class="stat-item">
+            <span>物防</span>
+            <strong id="stat-phys-def">10</strong>
+          </div>
+          <div class="stat-item">
+            <span>特攻</span>
+            <strong id="stat-spec-atk">10</strong>
+          </div>
+          <div class="stat-item">
+            <span>特防</span>
+            <strong id="stat-spec-def">10</strong>
+          </div>
+          <div class="stat-item">
+            <span>素早</span>
+            <strong id="stat-spd">10</strong>
+          </div>
+        </div>
+
+        <nav id="menu-bar" class="menu-bar" aria-label="メインメニュー"></nav>
+
+        <button id="restart-btn" type="button" class="btn btn-secondary">
+          今のミルモンを逃して育て直す
+        </button>
+      </section>
+
+      <!-- サブ画面（食事選択 / 冒険 / 図鑑 / 牧場 / バトル） -->
+      <section id="sub-view" class="sub-view hidden">
+        <div class="sub-header">
+          <button id="back-home-btn" type="button" class="btn btn-secondary">戻る</button>
+          <h2 id="sub-title" class="sub-title"></h2>
+        </div>
+        <div id="sub-content" class="sub-content"></div>
+      </section>
+    </div>
+  </main>
 
   <script type="module" src="./js/app.js"></script>
 </body>
