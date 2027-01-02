@@ -136,12 +136,14 @@ async function applySyncAndPersist() {
 }
 
 function renderMirumonStage(mirumon, nowMs) {
+  const stageEl = document.querySelector(".mirumon-stage");
   const imgEl = document.getElementById("mirumon-image");
   const foodImgEl = document.getElementById("food-image");
   const overlayEl = document.getElementById("stage-overlay-text");
   const stateEl = document.getElementById("mirumon-state-text");
   const poopAreaEl = document.getElementById("poop-area");
 
+  if (stageEl) stageEl.classList.remove("is-sleeping");
   imgEl.classList.remove("hidden");
   overlayEl.classList.add("hidden");
   overlayEl.textContent = "";
@@ -171,6 +173,7 @@ function renderMirumonStage(mirumon, nowMs) {
     overlayEl.textContent = `${areaName}へ冒険中（帰還まで ${remain}）`;
     stateEl.textContent = "冒険中（掃除のみ可能）";
   } else if (mirumon.sleepState) {
+    if (stageEl) stageEl.classList.add("is-sleeping");
     imgEl.src = mirumon.nestImage || UI_IMAGES.defaultNest;
     imgEl.alt = "巣で睡眠中";
     const remain = formatRemaining(mirumon.sleepState.wakeAtMs - nowMs);
@@ -299,7 +302,6 @@ async function handleMenuSelect(menu) {
       const updated = startSleeping(currentProfile.currentMirumon, now);
       currentProfile.currentMirumon = updated;
       await saveUserGameState(currentUid, { currentMirumon: updated });
-      setHomeMessage("おやすみなさい。7時間後に起きます。");
       renderAll();
       return;
     }
