@@ -67,7 +67,7 @@ export const RANCHES = {
   forest: {
     id: "forest",
     name: "森の牧場",
-    image: "./assets/images/ranches/ranch_forest.png",
+    image: "./assets/images/ranches/forest.png",
     enabled: true,
   },
   sea: {
