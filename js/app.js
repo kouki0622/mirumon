@@ -63,6 +63,19 @@ function setHomeMessage(text) {
   if (homeMessageEl) homeMessageEl.textContent = text || "";
 }
 
+/** 経過時間を「〇日〇時間〇分」または「〇時間〇分」形式で返す */
+function formatAge(elapsedMs) {
+  const safeMs = Math.max(0, Number(elapsedMs) || 0);
+  const totalMinutes = Math.floor(safeMs / (60 * 1000));
+  const days = Math.floor(totalMinutes / (60 * 24));
+  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+  const minutes = totalMinutes % 60;
+
+  if (days > 0) return `経過 ${days}日${hours}時間${minutes}分`;
+  if (hours > 0) return `経過 ${hours}時間${minutes}分`;
+  return `経過 ${minutes}分`;
+}
+
 /** 発見済み図鑑番号のSetを返す（数値に統一） */
 function getDiscoveredDexSet(profile) {
   const set = new Set((profile?.pokedex || []).map((n) => Number(n)));
@@ -210,6 +223,11 @@ function renderAll() {
   document.getElementById("user-badge").textContent =
     currentProfile.username || currentUid.slice(0, 8);
   document.getElementById("growth-badge").textContent = `段階 ${mirumon?.stage ?? 0}`;
+  const ageEl = document.getElementById("age-badge");
+  if (ageEl) {
+    const bornAtMs = Number(mirumon?.bornAtMs ?? nowMs);
+    ageEl.textContent = formatAge(nowMs - bornAtMs);
+  }
   document.getElementById("mirumon-name").textContent = mirumon?.name || "ミルン";
 
   document.getElementById("stat-phys-atk").textContent = stats.physAtk ?? 10;
