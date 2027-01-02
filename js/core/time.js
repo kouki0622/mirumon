@@ -68,6 +68,21 @@ function overlaps(aStart, aEnd, bStart, bEnd) {
   return aStart < bEnd && bStart < aEnd;
 }
 
+/** 冒険ログが進化条件（adventures: { [area]: count }）を満たすか */
+function matchesEvolutionRequirement(cycleAdventureLog, req) {
+  const adventures = req?.adventures;
+  if (!adventures || typeof adventures !== "object") return false;
+
+  const counts = {};
+  for (const area of cycleAdventureLog || []) {
+    counts[area] = (counts[area] || 0) + 1;
+  }
+
+  return Object.entries(adventures).every(([area, requiredCount]) => {
+    return (counts[area] || 0) >= requiredCount;
+  });
+}
+
 /**
  * 経過時間に応じてミルモンの状態を更新する
  * - 完食処理 & ステータス反映
@@ -186,21 +201,22 @@ export function syncMirumonState(rawMirumon, nowMs = Date.now()) {
 
     if (expectedCycle > (m.cycleIndex ?? 0)) {
       const currentSpecies = SPECIES_DATA[m.dexNo];
-      const req = currentSpecies?.evolveRequirement;
-      if (req) {
-        const matched = (m.cycleAdventureLog || []).filter((a) => a === req.adventure).length;
-        if (matched >= req.count && SPECIES_DATA[req.nextDexNo]) {
-          const next = SPECIES_DATA[req.nextDexNo];
-          m.stats = applyEvolutionStats(m.stats, next.dexNo);
-          m.dexNo = next.dexNo;
-          m.speciesId = next.id;
-          m.name = next.name;
-          m.stage = (m.stage ?? 0) + 1;
-          m.image = next.image;
-          m.nestImage = next.nestImage;
-          evolvedToDexNo = next.dexNo;
-          events.push(`${next.name}に進化しました！`);
-        }
+      const requirements = currentSpecies?.evolveRequirements || [];
+      const matchedReq = requirements.find((req) =>
+        matchesEvolutionRequirement(m.cycleAdventureLog, req)
+      );
+
+      if (matchedReq && SPECIES_DATA[matchedReq.nextDexNo]) {
+        const next = SPECIES_DATA[matchedReq.nextDexNo];
+        m.stats = applyEvolutionStats(m.stats, next.dexNo);
+        m.dexNo = next.dexNo;
+        m.speciesId = next.id;
+        m.name = next.name;
+        m.stage = (m.stage ?? 0) + 1;
+        m.image = next.image;
+        m.nestImage = next.nestImage;
+        evolvedToDexNo = next.dexNo;
+        events.push(`${next.name}に進化しました！`);
       }
       m.cycleIndex = expectedCycle;
       m.cycleAdventureLog = [];
